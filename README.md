@@ -28,11 +28,12 @@ AppleToDo 本体：Core 领域 API + 薄壳适配器
 swift build                  # 构建
 swift test                   # 测试
 swift run appletodo --help   # CLI 用法
+scripts/gate.sh              # 提交门禁：build → lint → test（与 CI 同步骤；lint 工具未装则跳过）
 ```
 
 > 首次执行访问日历/提醒事项的命令（如 `list`）时，系统会弹授权框；后台环境无法弹框会被系统静默拒绝（见 ADR-0003，Terminal 下运行正常）。
 
-> 本机若报 `no such module 'XCTest'`：先 `export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`（已写入 ~/.zshrc；原因见 [ADR-0004](docs/adr/0004-toolchain-and-process.md)）。
+> 本机若报 `no such module 'XCTest'`：先 `export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`（已写入 ~/.zshrc，但只对交互 shell 生效；原因见 [ADR-0004](docs/adr/0004-toolchain-and-process.md)）。非交互环境（agent 会话、cron）直接跑 `scripts/gate.sh`，脚本会自行选好工具链。
 
 ## CLI 用法
 

@@ -19,6 +19,8 @@
 
 `xcode-select` 当前指向纯 CLT（缺 XCTest），切换需 sudo 密码；改为在 `~/.zshrc` 导出 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`（无 sudo、可逆）。
 
+> **修订（2026-11-30）**：`~/.zshrc` 只对交互 shell 生效，agent 会话是非交互 shell、不加载它，`swift test` 在其中仍报 `no such module 'XCTest'`，基线门禁红、涉及 Swift 代码的任务开不了工。`xcode-select` 仍指向 CLT（sudo 方案照旧不采用），改为把工具链选择下沉到门禁脚本 `scripts/gate.sh`（NAN-186）：未设置或为空时默认指向完整 Xcode（已设置则尊重），并按 CI 相同顺序跑 build → lint → test（lint 工具未装则跳过并提示）；AGENTS.md 的 GATE 改为调用该脚本。
+
 ## 4. LLM 供应商：智谱 GLM-5.3（owner 提供密钥）
 
 - 端点：`https://open.bigmodel.cn/api/paas/v4/chat/completions`（OpenAI 兼容，Bearer 认证）

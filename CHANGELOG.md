@@ -20,6 +20,7 @@
 ### 变更
 
 - 协作规范：接入 collab 工作流规范，提交前审查由固定「3 个 agent × 至少 3 轮」改为分级审查（T0–T3，收敛即停）；`.gitignore` 补环境变量与 `.zcode/` 运行产物排除（ADR-0008）
+- 协作规范：提交门禁改为 `scripts/gate.sh`——脚本内未设置 `DEVELOPER_DIR` 时默认指向完整 Xcode（该变量写在 `~/.zshrc`，对非交互 shell 即 agent 会话不生效，`swift test` 报 `no such module 'XCTest'`），步骤与 CI 对齐为 build → lint → test，lint 工具未装则跳过并提示（ADR-0004 §3 修订）
 
 ## [0.1.0] - 2026-11-05
 
