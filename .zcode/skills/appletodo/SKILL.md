@@ -7,7 +7,7 @@ description: 当用户想查看、创建、修改、删除日历事件或提醒�
 
 ## 执行环境
 
-- 仓库：`~/Projects/personal/AppleToDo`（`DEVELOPER_DIR` 已在 `~/.zshrc`）
+- 仓库：`~/Projects/personal/AppleToDo`（`swift run` 在纯 CLT 下可用；`~/.zshrc` 里的 `DEVELOPER_DIR` 只在交互终端生效，agent 会话不带——提交门禁走 `scripts/gate.sh`，脚本自己选工具链）
 - **直连优先**：`cd ~/Projects/personal/AppleToDo && swift run appletodo <命令>`
 - **Terminal 兜底**：直连报「未获得日历/提醒事项权限」（accessDenied，后台环境无 GUI 归属被系统静默拒绝）时，自动改走 Terminal 通道（Terminal.app 已获授权；本机已启用「干净退出即关窗」偏好）：
 
