@@ -12,3 +12,13 @@ DerivedData/
 # IDE
 .vscode/
 .idea/
+
+# 环境变量：真实值永不入库（collab workflow/file-management.md §1.5）
+.env
+.env.*
+!.env.example
+
+# AI 运行产物（collab workflow/file-management.md 附录 E）
+.zcode/reports/
+.zcode/progress/
+.zcode/short/

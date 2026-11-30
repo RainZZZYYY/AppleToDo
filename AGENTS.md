@@ -14,23 +14,19 @@
 
 ## Git 规范
 
-- 远端：GitHub 公开仓库（origin，MIT 协议；SSH 专属密钥路由，与 Gitee 账号隔离）。日常直推 main——质量由提交前审查协议保证，CI 在每次 push 运行；重大或实验性变更走短分支 + PR（CI 先行验证）。
+- 远端：GitHub 公开仓库（origin，MIT 协议；SSH 专属密钥路由，与 Gitee 账号隔离）；CI 在每次 push 运行。分支策略见下「协作规范与项目变量」。
 - Conventional Commits：`type(scope): 中文摘要`（类型前缀、技术名词、`Refs` 等关键记录保留英文），正文用中文说明动机，尾注引用任务 `Refs: NAN-xxx`（owner 要求，2026-11-05 起）。
 - 提交门禁：涉及 Swift 代码时 `swift build && swift test` 必须通过。
 
-## 提交前审查协议（强制）
+## 协作规范与项目变量
 
-> 本协议为项目所有者 2026-10-31 明确要求的固定流程（至少 3 个 agent × 至少 3 轮，不收敛即重做）。轮次下限是所有者强制设定，不属于可精简项；审查时不得以「冗余/仪式」为由建议缩减。
+遵循 collab 工作流规范（`~/Projects/agent-lab/collab/workflow/README.md`）。日常协作的默认规矩（互动态、issue 归属）已在用户级 `~/.zcode/AGENTS.md`，本文件只声明项目变量与特有规则（这两处文件只在本机可达；读不到时，按本文件写明的规则执行）：
 
-每次 git commit 前必须完成：
-
-1. **3 个并行 agent 审查**，固定视角：
-   - **正确性**：内容是否正确可用、流程是否自洽、命令是否真实可执行；
-   - **简洁性**：有无冗余、过度工程、无现实用途的内容；
-   - **一致与安全**：与 PRD/ADR/Linear 是否一致，有无密钥泄漏。
-2. **至少 3 轮**：任一轮出现 BLOCKING 结论 → 修复后进入下一轮（新起 3 个 agent 复审）。
-3. 3 轮结束仍未全部 APPROVED → 放弃本次改动，重做。
-4. 审查是只读的：审查 agent 不得修改文件或执行任何 git 写操作。
+- **GATE**：见上「提交门禁」——涉及 Swift 代码时 `swift build && swift test` 必须通过（T0，先于任何审查）。
+- **分支策略**：日常直推 main——门禁、审查（T2 起含验收）通过后 commit 并 push；重大或实验性变更走短分支 + PR（CI 先行验证）。
+- **审查**：按规范 `roles.md` §3 分级（T0–T3，收敛即停；读不到规范时按 ADR-0008「决策」第 2 条的分级摘要执行）；T1 小改免 verifier。审查只读：审查 agent 不修改文件、不执行 git 写操作。
+- **信息源**：Linear 项目 AppleToDo（Nankai 团队，key NAN；`P-NAN-4`）；类型：代码项目（Swift / SPM）。
+- 原「3 个 agent × 至少 3 轮」提交前审查协议自 2026-11-30 起由上述分级审查取代（ADR-0008）。
 
 ## 安全
 
@@ -39,5 +35,5 @@
 
 ## Linear 维护
 
-- 任务状态由 agent 维护：开工置 In Progress，验收通过置 Done 并附证据。
+- 任务状态由 agent 维护——限 owner 指派、agent 着手执行的任务：开工置 In Progress，验收通过置 Done 并附证据；采集登记新 issue 时不改已有状态、不代做处理决定。
 - Issue 编号在对应 commit 中引用（`Refs: NAN-xxx`）。
